@@ -1,0 +1,40 @@
+<!DOCTYPE html> 
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, intial-scale=1.0">
+    <title>Pokemon API</title>
+</head>
+<body>
+    
+    <h1>Pokemon API</h1>
+
+    <ul id="pokemonList"></ul>
+
+    <script>
+
+        let url = "https://pokeapi.co/api/v2/pokemon-species/";
+        let pokemonList = document.getElementById("pokemonList");
+
+        async function fetchPokemon () {
+            const response = await fetch (url + "");
+            console.log(response);
+
+            const data = await response.json();
+            console.log(data);
+
+            data.results.forEach((results) => {
+
+                pokemonList.innerHTML += `<li><h2>${results.name}</h2></li>`
+
+        })
+
+        }
+
+        fetchPokemon();
+
+    </script>
+
+</body>
+</html>
